@@ -1,19 +1,26 @@
-/**************************************************************************//**
- * @file     main.c
- * @version  V0.10
- * @brief    Show how to print and get character with IDE console window.
- *
- * SPDX-License-Identifier: Apache-2.0
- * @copyright (C) 2019 Nuvoton Technology Corp. All rights reserved.
-*****************************************************************************/
 #include <stdio.h>
+#include <string.h>
+#include <stdint.h>
+#include <stdlib.h>
+
 #include "NuMicro.h"
+
+#include "custom_def.h"
+#include "utils.h"
+
+#include "dhry.h"
 
 #if defined (__GNUC__) && !defined(__ARMCC_VERSION) && defined(OS_USE_SEMIHOSTING)
     extern void initialise_monitor_handles(void);
 #endif
 
 extern uint32_t SystemCoreClock;
+
+extern uint32_t __Vectors;
+extern uint32_t __INITIAL_SP;
+extern uint32_t __STACK_LIMIT;
+
+extern void Proc_5 (void);
 
 /**
  *  @brief  Init system clock and I/O multi function .
@@ -102,26 +109,40 @@ int32_t main()
         If not defined OS_USE_SEMIHOSTING, message will output to UART debug port.
     */
 
-    /* Init System, IP clock and multi-function I/O */
     SYS_Init();
 
 #if defined (__GNUC__) && !defined(__ARMCC_VERSION) && defined(OS_USE_SEMIHOSTING)
     initialise_monitor_handles();
 #endif
 
-    /* Init UART to 115200-8n1 for print message */
-    UART_Open(UART0, 921600);
+		SysTick_Config(SystemCoreClock / configTICK_RATE_HZ);
+		UART_Open(UART0, SERIAL_BAUDRATE);
 
+		printf("\n Start SEMIHOST: %s %u\n", __VERSION__, SystemCoreClock);
+		printf("CC: %s\n", COMPILER_NAME);		
+		printf("%u Hz, %08X, CM:%d, FPU_USED:%d, SCU_IDCHIP:%08X\n",
+						SystemCoreClock, SCB->CPUID,
+						__CORTEX_M, __FPU_USED,
+						SYS_ReadPDID());
+		printf("Boot Mode:%u\n", SYS_GetResetSrc());
+		printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(&__INITIAL_SP), (uint32_t)(&__STACK_LIMIT), (uint32_t)(&dhry_main), (uint32_t)(&Proc_5));
 
-    printf("\n Start SEMIHOST: %s %u\n", __VERSION__, SystemCoreClock);
+		dhry_main(SystemCoreClock);
+
     while (1)
     {
-        int8_t i8item;
-        i8item = getchar();
-        printf("%c\n", i8item);
+			int8_t i8item;
+			i8item = getchar();
+			printf("%c\n", i8item);
+		
+			printf("CC: %s\n", COMPILER_NAME);		
+			printf("%u Hz, %08X, CM:%d, FPU_USED:%d, SCU_IDCHIP:%08X\n",
+							SystemCoreClock, SCB->CPUID,
+							__CORTEX_M, __FPU_USED,
+							SYS_ReadPDID());
+			printf("Boot Mode:%u\n", SYS_GetResetSrc());
+			printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(&__INITIAL_SP), (uint32_t)(&__STACK_LIMIT), (uint32_t)(&dhry_main), (uint32_t)(&Proc_5));
+
+			HAL_Delay(configTICK_RATE_HZ * 20);
     }
-
 }
-
-
-/*** (C) COPYRIGHT 2019 Nuvoton Technology Corp. ***/
