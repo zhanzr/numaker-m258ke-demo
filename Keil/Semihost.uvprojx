@@ -341,7 +341,7 @@
               <MiscControls>-Wconditional-uninitialized</MiscControls>
               <Define>DEBUG_ENABLE_SEMIHOST=1</Define>
               <Undefine></Undefine>
-              <IncludePath>..\Library\CMSIS\Core\Include;..\Library\Device\Nuvoton\M251\Include;..\Library\StdDriver\inc;..</IncludePath>
+              <IncludePath>..\Library\CMSIS\Core\Include;..\Library\Device\Nuvoton\M251\Include;..\Library\StdDriver\inc;..;..\coremark_port\m258ke;D:\coremark</IncludePath>
             </VariousControls>
           </Cads>
           <Aads>
@@ -394,16 +394,6 @@
               <FileName>semihost.s</FileName>
               <FileType>2</FileType>
               <FilePath>..\Library\Device\Nuvoton\M251\Source\semihost.s</FilePath>
-            </File>
-            <File>
-              <FileName>dhry_1.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\dhry_1.c</FilePath>
-            </File>
-            <File>
-              <FileName>dhry_2.c</FileName>
-              <FileType>1</FileType>
-              <FilePath>..\dhry_2.c</FilePath>
             </File>
             <File>
               <FileName>utils.c</FileName>
@@ -474,6 +464,46 @@
               <FileName>README.md</FileName>
               <FileType>5</FileType>
               <FilePath>..\README.md</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>coremark_1_0_1</GroupName>
+          <Files>
+            <File>
+              <FileName>core_list_join.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>D:\coremark\core_list_join.c</FilePath>
+            </File>
+            <File>
+              <FileName>core_main.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>D:\coremark\core_main.c</FilePath>
+            </File>
+            <File>
+              <FileName>core_matrix.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>D:\coremark\core_matrix.c</FilePath>
+            </File>
+            <File>
+              <FileName>core_state.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>D:\coremark\core_state.c</FilePath>
+            </File>
+            <File>
+              <FileName>core_util.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>D:\coremark\core_util.c</FilePath>
+            </File>
+          </Files>
+        </Group>
+        <Group>
+          <GroupName>coremark_port</GroupName>
+          <Files>
+            <File>
+              <FileName>core_portme.c</FileName>
+              <FileType>1</FileType>
+              <FilePath>..\coremark_port\m258ke\core_portme.c</FilePath>
             </File>
           </Files>
         </Group>

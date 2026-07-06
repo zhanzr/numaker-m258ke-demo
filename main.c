@@ -8,7 +8,7 @@
 #include "custom_def.h"
 #include "utils.h"
 
-#include "dhry.h"
+#include "core_portme.h"
 
 #if defined (__GNUC__) && !defined(__ARMCC_VERSION) && defined(OS_USE_SEMIHOSTING)
     extern void initialise_monitor_handles(void);
@@ -20,7 +20,8 @@ extern uint32_t __Vectors;
 extern uint32_t __INITIAL_SP;
 extern uint32_t __STACK_LIMIT;
 
-extern void Proc_5 (void);
+extern void portable_init(core_portable *p, int *argc, char *argv[]);
+extern void portable_fini(core_portable *p);
 
 /**
  *  @brief  Init system clock and I/O multi function .
@@ -65,14 +66,29 @@ void SYS_Init(void)
     SYS_LockReg();
 }
 
+void user_loop(void) {
+	int8_t i8item;
+	i8item = getchar();
+	printf("%c\n", i8item);
 
+	printf("CC: %s\n", COMPILER_NAME);		
+	printf("%u Hz, %08X, CM:%d, FPU_USED:%d, SCU_IDCHIP:%08X\n",
+				SystemCoreClock, SCB->CPUID,
+				__CORTEX_M, __FPU_USED,
+				SYS_ReadPDID());
+	printf("Boot Mode:%u\n", SYS_GetResetSrc());
+	printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(&__INITIAL_SP), (uint32_t)(&__STACK_LIMIT), (uint32_t)(&portable_init), (uint32_t)(&portable_fini));
+
+	HAL_Delay(configTICK_RATE_HZ * 20);
+}
+	
 /**
  *  @brief  main function.
  *  @param  None
  *  @return None
  */
-int32_t main()
-{
+int original_main(void) {
+//int32_t main() {
     /*
     This sample code is used to show how to print message/getchar on IDE debug environment.
 
@@ -125,24 +141,9 @@ int32_t main()
 						__CORTEX_M, __FPU_USED,
 						SYS_ReadPDID());
 		printf("Boot Mode:%u\n", SYS_GetResetSrc());
-		printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(&__INITIAL_SP), (uint32_t)(&__STACK_LIMIT), (uint32_t)(&dhry_main), (uint32_t)(&Proc_5));
+			printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(&__INITIAL_SP), (uint32_t)(&__STACK_LIMIT), (uint32_t)(&portable_init), (uint32_t)(&portable_fini));
 
-		dhry_main(SystemCoreClock);
-
-    while (1)
-    {
-			int8_t i8item;
-			i8item = getchar();
-			printf("%c\n", i8item);
-		
-			printf("CC: %s\n", COMPILER_NAME);		
-			printf("%u Hz, %08X, CM:%d, FPU_USED:%d, SCU_IDCHIP:%08X\n",
-							SystemCoreClock, SCB->CPUID,
-							__CORTEX_M, __FPU_USED,
-							SYS_ReadPDID());
-			printf("Boot Mode:%u\n", SYS_GetResetSrc());
-			printf("vector: %08X %08X %08X %08X %08X\n", (uint32_t)(&__Vectors), (uint32_t)(&__INITIAL_SP), (uint32_t)(&__STACK_LIMIT), (uint32_t)(&dhry_main), (uint32_t)(&Proc_5));
-
-			HAL_Delay(configTICK_RATE_HZ * 20);
-    }
+//	while (1) {
+//		user_loop();
+//	}
 }

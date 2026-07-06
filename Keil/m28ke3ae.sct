@@ -15,8 +15,8 @@
 ;   <o5> no init size (in Bytes) <0x0-0xFFFFFFFF:8>
 ; </h>
  *----------------------------------------------------------------------------*/
-#define __STACK_SIZE				0x00000400
-#define __HEAP_SIZE					0x00000400
+#define __STACK_SIZE				0x00001000
+#define __HEAP_SIZE					0x00000800
 #define	__GAP_INIT					0x10
 #define __GAP_HEAP_TOP_STACK_BASE	0x10
 #define __GAP_STACK_TOP_RW_BASE		0x10
